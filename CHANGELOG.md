@@ -3,7 +3,7 @@ Rule: updates ADD or FIX content. They never delete or reset your progress, note
 Never renumber weeks or days; new content gets new ids at the end.
 
 ## 2.0.0
-- New content: the Fraud ML plan (34 weeks: 29 core + 5 optional, with a paper track) replaces the 26-week AI engineering plan. The old content is in `archive/old-aiml/`.
+- New content: the Fraud ML plan (34 weeks: 29 core + 5 optional, with a paper track) replaces the 26-week AI engineering plan. The old content and the old setup prompt were deleted; git history before 2.0.0 (commit a67c7a5) still has them.
 - New: start date (all dates derive from it), weekly gate with pass/fail per part, roll-over, spaced review, paper track, career view (from a private file), weekly log, LinkedIn drafts per week.
 - Removed from the screen with the old content: study room (daily links and videos), Check my code, Books list.
 - Your old progress keys are kept untouched; the new plan is stored under `ml` in progress.json.

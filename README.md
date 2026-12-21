@@ -13,7 +13,6 @@ USE IT
 CHANGE THE PLAN
   curriculum.js holds the text. private.local.js (git-ignored, only on your Mac) holds career, master's, profile and paper-team details.
   Progress is keyed by week number, so never reorder weeks, tasks or questions; add at the end.
-  The old AI/ML plan is in archive/old-aiml/.
 
 BACK UP TO GITHUB (once; asks before creating a PUBLIC repo "FutureLab-data"; needs: brew install gh)
   PUBLIC is deliberate: each push is a commit, so study days show on your contribution graph. Anyone can also read your notes.
