@@ -10,3 +10,4 @@ server.log
 Future Lab.app/
 .claude/
 data_path.local
+*.local.js

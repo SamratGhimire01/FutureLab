@@ -2,6 +2,12 @@
 Rule: updates ADD or FIX content. They never delete or reset your progress, notes or posts (those live in the separate data folder).
 Never renumber weeks or days; new content gets new ids at the end.
 
+## 2.0.0
+- New content: the Fraud ML plan (34 weeks: 29 core + 5 optional, with a paper track) replaces the 26-week AI engineering plan. The old content is in `archive/old-aiml/`.
+- New: start date (all dates derive from it), weekly gate with pass/fail per part, roll-over, spaced review, paper track, career view (from a private file), weekly log, LinkedIn drafts per week.
+- Removed from the screen with the old content: study room (daily links and videos), Check my code, Books list.
+- Your old progress keys are kept untouched; the new plan is stored under `ml` in progress.json.
+
 ## 1.1.3
 - Docs: README.md and setup_github.sh called the data repo "private". Both repos are public by the owner's choice; the wording now says so and explains the trade-off.
 - setup_github.sh with no URL now states plainly that it will CREATE a PUBLIC repo and that anyone will be able to read your progress and notes, before asking y/N. It creates the repo with --public (was --private, which contradicted the setup).
