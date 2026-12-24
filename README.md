@@ -5,13 +5,13 @@ OPEN IT
   Remake the app: bash make_app.sh     Open at login: bash install.sh   (undo: bash install.sh remove)
 
 USE IT
-  1. Settings (or Dashboard): set the start date, the Monday after your makeup exams end. All dates follow from it.
-  2. Every day: press Continue on the Dashboard. One page per day: warm-up, exact videos (with start and end times) and pages,
-     must-know list, build steps, AI prompts and your note. Finishing a day ticks its checklist item.
-     "Only if you have time" items are extra. Day 7 is the gate day.
-  3. This week: tick the checklist, then take the gate (Pass / Fail per part). Two fails on a part are logged and come back in the next R week.
+  1. Today (or Settings): set the start date, the Monday after your makeup exams end. All dates follow from it.
+  2. Every day: press Start on Today. The day opens one step at a time: Warm-up, Learn (videos and pages), Check (must-know list),
+     Build, Finish (your note). Open any step at any time; it remembers where you stopped. Days 3 and 6 also have a Paper step.
+     Finishing a day ticks its checklist item and logs the timer. "Extra" items are optional. Day 7 is the gate day.
+  3. Gate day: Pass / Fail per part. Two fails on a part are logged and come back in the next review week.
   4. Sunday: gate, log row, LinkedIn post (the draft is built from your log line).
-  Paper track, Career, Weekly log and Rules are in the left menu.
+  Menu: Today / Plan (weeks, calendar, paper track, career) / Progress (overview, weekly log, ID card) / Notes (and LinkedIn posts) / Help / Settings.
 
 CHANGE THE PLAN
   curriculum.js holds the text. private.local.js (git-ignored, only on your Mac) holds career, master's, profile and paper-team details.

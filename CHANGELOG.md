@@ -2,6 +2,15 @@
 Rule: updates ADD or FIX content. They never delete or reset your progress, notes or posts (those live in the separate data folder).
 Never renumber weeks or days; new content gets new ids at the end.
 
+## 2.2.0
+- Simpler: the menu has 6 places (Today, Plan, Progress, Notes, Help, Settings) instead of 14. Calendar, Paper track, Career, Weekly log, ID card, LinkedIn, AI prompts and Resources are tabs inside them. Old links still work.
+- Simpler: Today shows the next day to study and one Start button. The numbers moved to Progress.
+- Simpler: a day opens one step at a time (Warm-up, Learn, Check, Build, Paper, Finish; gate days have their own steps). Any step can be opened at any time, and the day reopens at the step where you stopped. AI help sits in the step where it is needed.
+- Simpler: a week has three tabs (Days, Gate, Log). Long tables and rules are folded.
+- New: finishing a day stops and logs the timer. Progress has "Correct today's minutes".
+- Fix: a video pauses when you leave it, small grey text is darker, and the menu sits at the bottom on a phone.
+- No content was removed. New keys in progress.json: `step` and `seen` inside `ml.day`; everything else is unchanged.
+
 ## 2.1.0
 - New: a page for every day of all 34 weeks: exact videos (start and end times), exact pages, must-know list, build steps, expected result and time split. All on one screen, with the video or page on the right.
 - New: AI help per day (teach me, quiz me, hints only, check my code, gate examiner, links for NotebookLM). It copies a prompt and opens Claude, ChatGPT, DeepSeek or Qwen. No API key; your code is not saved.
