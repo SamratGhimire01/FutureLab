@@ -2,6 +2,13 @@
 Rule: updates ADD or FIX content. They never delete or reset your progress, notes or posts (those live in the separate data folder).
 Never renumber weeks or days; new content gets new ids at the end.
 
+## 2.4.0
+- New: a PostgreSQL path (Plan > PostgreSQL) with 53 topics in 3 levels: 27 must learn, 16 good to know, 10 just recognise. Each topic has its reason, a video or page, a task (not for the last level) and a "you know it when" list. Topics show in their plan week, and open must topics show on the gate day.
+- New: videos and pages have "Done, next", which ticks one and opens the next, and "Wide", which hides the list. You can write notes while you learn.
+- New: if PostgreSQL is installed on your Mac, its official manual opens inside the app, in a readable layout and often at the exact part. Needs a restart of the app once, because server.py changed.
+- Must topics take about 45 minutes a week over 29 weeks. The weekly project tasks from 2.3.0 are part of that, so do not do them twice.
+- New keys in progress.json: `res` inside `ml.day`, `pg-<topic>` days, and `ml.wide`. Everything else is unchanged.
+
 ## 2.3.0
 - New: three books with an exact place in the plan (Plan > Books and SQL, and the Read step on the gate day). Audit and Assurance in Weeks 2-10, Fraud Analytics in Weeks 11-24, Financial Management in Weeks 25-29, then the networks chapter of Fraud Analytics in Weeks 30-34. The app shows topics and page numbers only; you use your own copy.
 - New: PostgreSQL every week. Weeks 2-34 each add one skill: a must-know point, a 20-minute task and one page to read, at the end of one day's lists.

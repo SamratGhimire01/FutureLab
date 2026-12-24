@@ -11,7 +11,7 @@ USE IT
      Finishing a day ticks its checklist item and logs the timer. "Extra" items are optional. Day 7 is the gate day.
   3. Gate day: Pass / Fail per part. Two fails on a part are logged and come back in the next review week.
   4. Sunday: gate, log row, LinkedIn post (the draft is built from your log line).
-  Menu: Today / Plan (weeks, calendar, books and SQL, paper track, career) / Progress (overview, weekly log, ID card) / Notes (and LinkedIn posts) / Help / Settings.
+  Menu: Today / Plan (weeks, calendar, PostgreSQL, books, paper track, career) / Progress (overview, weekly log, ID card) / Notes (and LinkedIn posts) / Help / Settings.
 
 CHANGE THE PLAN
   curriculum.js holds the text. private.local.js (git-ignored, only on your Mac) holds career, master's, profile and paper-team details.

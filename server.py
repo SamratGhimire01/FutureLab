@@ -3,7 +3,7 @@
 Saves your progress + notes + LinkedIn drafts as plain files in a DATA folder that is its own git repo,
 and pushes it to your GitHub repo (if you ran setup_github.sh). Credentials are NOT handled here:
 git uses your own login (gh / ssh key / keychain). Run: python3 server.py [--open]"""
-import json, os, re, subprocess, sys, tempfile, threading, webbrowser
+import glob, json, os, re, subprocess, sys, tempfile, threading, webbrowser
 from datetime import datetime
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
@@ -21,6 +21,9 @@ def _data_dir():  # every launcher routes through here, so the folder is found t
 
 DATA = _data_dir()
 PROG = os.path.join(DATA, "progress.json")
+# the official manual that a local PostgreSQL install brings along, so its pages open inside the app
+PGDOC = next(iter(sorted((d for p in ("/opt/homebrew/opt", "/usr/local/opt", "/Applications/Postgres.app/Contents/Versions")
+                          for d in glob.glob(p + "/*/share/doc/postgresql*/html") + glob.glob(p + "/*/share/doc/html") if os.path.isfile(d + "/tutorial.html")), reverse=True)), None)
 PORT = int(os.environ.get("FUTURELAB_PORT", "8765"))
 OK_HOSTS = {f"127.0.0.1:{PORT}", f"localhost:{PORT}"}
 NAME_RE = re.compile(r"README\.md|notes\.md|sop-notes\.md|linkedin/(day-\d{3}|week-\d{2})\.md")  # the only files the page may write
@@ -150,6 +153,13 @@ class H(SimpleHTTPRequestHandler):
         if p == "/api/sync-status":
             remote = git("remote", "get-url", "origin").stdout.strip() if os.path.isdir(os.path.join(DATA, ".git")) else ""
             self._json({**STATUS, "remote": remote, "data": DATA}); return
+        if p.startswith("/pgdocs/"):
+            name = p[8:]
+            if not PGDOC or not re.fullmatch(r"[\w-]+\.(html|css|svg|png)", name) or not os.path.isfile(os.path.join(PGDOC, name)):
+                self.send_error(404); return
+            body = open(os.path.join(PGDOC, name), "rb").read()
+            self.send_response(200); self.send_header("Content-Type", {"html": "text/html; charset=utf-8", "css": "text/css", "svg": "image/svg+xml", "png": "image/png"}[name.rsplit(".", 1)[1]])
+            self.send_header("Content-Length", str(len(body))); self.end_headers(); self.wfile.write(body); return
         super().do_GET()
 
     def do_POST(self):

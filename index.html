@@ -70,7 +70,7 @@ textarea{min-height:76px;resize:vertical}pre{white-space:pre-wrap;background:#ff
 .ty{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;flex:none;font-size:13px}.ty.read{background:#1c8454}.ty.video{background:#d9604f}
 .reader{position:sticky;top:12px;display:flex;flex-direction:column;height:calc(100vh - 210px);min-height:460px;overflow:hidden}.reader iframe{flex:1;border:0;width:100%;min-height:0;background:#fff}
 .dl{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}.dl:first-of-type{border-top:0}.dl .av2{width:30px;height:30px;border-radius:50%;background:var(--g4);color:var(--g1);display:grid;place-items:center;font-weight:700;font-size:12px;flex:none}.dl.done .av2{background:var(--g2);color:#fff}
-.bar2{display:flex;gap:8px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
+.bar2{flex-wrap:wrap;display:flex;gap:8px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
 .know label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}.know input,.card label input[type=checkbox]{width:18px;height:18px;accent-color:var(--g2);margin-top:2px;flex:none}
 .tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:16px}.tabs a{padding:7px 15px;border-radius:999px;text-decoration:none;color:var(--mute);font-weight:600;font-size:14px}.tabs a:hover{color:var(--ink)}.tabs a.on{background:#fff;color:var(--g1);box-shadow:inset 0 0 0 1.5px var(--g2)}
 .now{max-width:760px;margin:0 auto}.now .hero{padding:28px;border-radius:24px}.now h1{font-size:32px;line-height:1.15;letter-spacing:-.02em;margin:6px 0 10px}.now .btn.big{padding:15px 30px;font-size:17px;margin-top:20px}
@@ -79,13 +79,13 @@ textarea{min-height:76px;resize:vertical}pre{white-space:pre-wrap;background:#ff
 .dh{padding:14px 16px}.dhr{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.dhr h1{font-size:20px;line-height:1.25;margin:0;flex:1;min-width:220px}.dhr h1 span{display:block;font-size:13px;font-weight:400;color:var(--mute)}
 .tm{display:flex;align-items:center;gap:8px}.tm #tt{font-variant-numeric:tabular-nums;font-weight:600}
 .stepper{display:flex;gap:6px;margin-top:12px}.stepper button{flex:1;min-width:0;border:0;background:var(--panel);border-radius:12px;padding:9px 8px;font:inherit;font-size:14px;font-weight:600;color:var(--mute);cursor:pointer;line-height:1.25}.stepper button span{display:block;font-size:12px;font-weight:400}.stepper button.ok{background:var(--g4);color:var(--g1)}.stepper button.on{background:var(--g1);color:#fff}.stepper button.ok b::before{content:"\2713\00a0"}.stepper b{font-weight:600}
-.room{margin-top:10px}.room.solo{display:block;max-width:760px;margin-left:auto;margin-right:auto}.room.solo .reader{display:none}.rl h2{font-size:20px;margin:0 0 4px;outline:0}.rl .card{padding:18px}.ai{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:13px}.nextb{width:100%;justify-content:center}
+.room{margin-top:10px}.room.wide{grid-template-columns:minmax(0,1fr)}.room.wide:not(.solo) .rl{display:none}.tag.must{color:#fff;background:#b3402f;border-color:#b3402f;font-weight:600}.ty.ok{background:var(--g1)}.pbar{height:8px;border-radius:9px;background:rgba(255,255,255,.25);margin:12px 0 6px}.pbar i{display:block;height:100%;border-radius:9px;background:#fff}.room.solo{display:block;max-width:760px;margin-left:auto;margin-right:auto}.room.solo .reader{display:none}.rl h2{font-size:20px;margin:0 0 4px;outline:0}.rl .card{padding:18px}.ai{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:13px}.nextb{width:100%;justify-content:center}
 summary{cursor:pointer}
 .conf{position:fixed;top:-16px;width:9px;height:14px;z-index:30;border-radius:2px;animation:fall 2s ease-in forwards;pointer-events:none}@keyframes fall{to{transform:translateY(108vh) rotate(600deg)}}
 @media(max-width:1000px){.room{grid-template-columns:1fr}.reader{position:static;height:75vh}.frame{grid-template-columns:minmax(0,1fr);margin:0;border-radius:0;padding:10px 10px 84px}.frame.focus{padding-bottom:10px}.side{min-height:0;padding:12px;border-radius:18px}.logo{padding:0 4px 10px}.search{margin:0}.foot{display:none}
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;background:#fff;border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}.nav a{flex:1;min-width:0;flex-direction:column;gap:2px;font-size:11px;padding:5px 0}.nav a.on::before{display:none}
 .grid{grid-template-columns:repeat(2,1fr)}.head h1{font-size:28px}#toast{bottom:90px}}
-@media(max-width:560px){.grid{grid-template-columns:1fr}.span2{grid-column:auto}.panel{padding:14px;border-radius:18px}.stepper{flex-wrap:wrap}.stepper button{flex:1 0 30%}.now h1{font-size:26px}.now .hero{padding:20px}}
+@media(max-width:560px){.dl.tp{flex-wrap:wrap}.dl.tp>span:nth-child(2){flex:1 0 calc(100% - 44px)!important}.dl.tp>span:nth-child(3){margin-left:40px}.grid{grid-template-columns:1fr}.span2{grid-column:auto}.panel{padding:14px;border-radius:18px}.stepper{flex-wrap:wrap}.stepper button{flex:1 0 30%}.now h1{font-size:26px}.now .hero{padding:20px}}
 </style>
 </head>
 <body>
@@ -101,7 +101,7 @@ summary{cursor:pointer}
   </div>
 </div>
 <div id="toast"></div>
-<script src="curriculum.js"></script><script src="links.js"></script><script src="lessons_1.js"></script><script src="lessons_2.js"></script><script src="lessons_3.js"></script><script src="private.local.js" onerror="void 0"></script>
+<script src="curriculum.js"></script><script src="links.js"></script><script src="lessons_1.js"></script><script src="lessons_2.js"></script><script src="lessons_3.js"></script><script src="postgres.js"></script><script src="private.local.js" onerror="void 0"></script>
 <script>
 const P = window.PLAN, WK = P.weeks, PV = window.PRIVATE || {}, LAST = WK.length;
 const R_WEEKS = [4,8,12,16,20,24,28,32], P_WEEKS = [10,19,25,29,34];
@@ -248,6 +248,8 @@ function buildFiles() {
     const dn = dayNotes(k.n);
     if (r.note || r.broke || dn.length) md += `\n## Week ${k.n}: ${k.goal}\n${r.broke ? "What broke: " + r.broke + "\n" : ""}${r.note || ""}\n${dn.map(([d, t]) => `\n**Day ${d}, ${lesson(k.n, d).title}:** ${t}\n`).join("")}`;
   }
+  const pgn = Object.values(SQLT).filter(t => (dayS("pg-" + t.id).note || "").trim());
+  if (pgn.length) md += "\n## PostgreSQL\n" + pgn.map(t => `\n**${t.title}:** ${dayS("pg-" + t.id).note.trim()}\n`).join("");
   const old = Object.entries(S.notes).filter(([, v]) => (v||"").trim());
   if (old.length) md += "\n## Notes from the old plan\n" + old.map(([k, v]) => `\n**${k}:** ${v}\n`).join("");
   f["notes.md"] = md; f["sop-notes.md"] = sop;
@@ -257,7 +259,7 @@ function buildFiles() {
 
 // ---------- chrome ----------
 const NAV = [["dashboard","play","Today"],["roadmap","road","Plan"],["progress","chart","Progress"],["notes","notes","Notes"],["help","help","Help"],["settings","gear","Settings"]];
-const TABS = { roadmap:[["roadmap","Weeks"],["calendar","Calendar"],["books","Books and SQL"],["paper","Paper track"],["career","Career"]], progress:[["progress","Overview"],["log","Weekly log"],["id","ID card"]], notes:[["notes","My notes"],["posts","LinkedIn posts"]], help:[["help","Rules"],["coach","AI prompts"],["resources","Resources"]] };
+const TABS = { roadmap:[["roadmap","Weeks"],["calendar","Calendar"],["postgres","PostgreSQL"],["books","Books"],["paper","Paper track"],["career","Career"]], progress:[["progress","Overview"],["log","Weekly log"],["id","ID card"]], notes:[["notes","My notes"],["posts","LinkedIn posts"]], help:[["help","Rules"],["coach","AI prompts"],["resources","Resources"]] };
 const groupOf = p => Object.keys(TABS).find(g => TABS[g].some(t => t[0] === p)) || p;
 const tabs = (list, cur) => `<nav class="tabs" aria-label="Section">${list.map(([h, t]) => `<a href="#${h}" ${h === cur ? 'class="on" aria-current="page"' : ""}>${t}</a>`).join("")}</nav>`;
 function paintNav(cur) { $("#nav1").innerHTML = NAV.map(a => `<a href="#${a[0]}" ${cur === a[0] ? 'class="on" aria-current="page"' : ""}>${ic(a[1])}${a[2]}</a>`).join(""); }
@@ -322,6 +324,7 @@ function vWeek(n, tab = "") {
   const body = tab === "gate" ? `${revisitCard(n)}${rollCard(n)}${gateCard(n)}${card(`<details><summary><b>Get examined by an AI</b></summary><pre id="ex">${esc(examiner(k))}</pre><button class="btn sm soft" data-copy="ex">Copy</button></details>`)}`
     : tab === "log" ? `${logCard(n)}${postCard(n)}${paperCard(n)}${careerCard(n)}`
     : `${card([1,2,3,4,5,6,7].map(d => dayRow(n, d)).join(""))}${rolled(n)}
+      ${(ts => ts.length ? card(`<b>PostgreSQL this week</b>${ts.map(t => topicRow(t)).join("")}`) : "")(topics().filter(t => t.w === n && t.lvl !== "r"))}
       ${card(`<details><summary><b>Checklist</b> <span class="small mute">${all.length - left} of ${all.length} done. Finishing a day ticks its item for you.</span></summary>${checklist(n, all)}</details>`)}
       ${card(`<details><summary><b>About this week</b></summary><p>${esc(k.topics)}</p><p class="small mute">${esc(ph.name)}. ${esc(ph.project)}</p>${k.note ? `<p>${esc(k.note)}</p>` : ""}</details>`)}`;
   return `${head(`Week ${n}: ${esc(k.goal)}`, D ? range(D, n) : "No start date yet", `${n>1?`<a class="btn out sm" href="#week/${n-1}" aria-label="Previous week">&larr;</a>`:""}${n<LAST?`<a class="btn out sm" href="#week/${n+1}" aria-label="Next week">&rarr;</a>`:""}`)}
@@ -348,9 +351,13 @@ function lesson(n, d) {
   const dom = DOMAIN[n], bk = BOOK[n], both = n >= 25 && n <= 29;
   return { gate:true, title:"Gate day", links:[...(bk ? [bk] : []), ...(dom ? [[...dom, 20, both ? "" : "x"]] : [])], know:[], build:[], out:"Gate taken, log row written, post drafted.", ticks:WK[n-1].days ? ["d6"] : n >= 11 ? ["domain"] : [] };
 }
-const dayLinks = key => lesson(...key.split("-").map(Number)).links.map(([k, what, m, x]) => {
+const isPg = key => key.startsWith("pg-");
+const byKey = key => isPg(key) ? SQLT[key.slice(3)] : lesson(...key.split("-").map(Number));
+let pgDocs = false;  // the official manual that comes with a local PostgreSQL install; the website cannot be shown inside another page
+const DOCS = "https://www.postgresql.org/docs/current/";
+const dayLinks = key => byKey(key).links.map(([k, what, m, x]) => {
   const l = LINKS[k], seg = l.yt && m ? m : null;
-  return { ...l, what, seg, extra:x === "x", min:Math.max(1, Math.round(l.yt ? (seg ? seg[1] - seg[0] : l.s) / 60 : m)) };
+  return { ...l, ...(pgDocs && l.u && l.u.startsWith(DOCS) ? { e:1, local:"/pgdocs/" + l.u.slice(DOCS.length) } : {}), what, seg, extra:x === "x", min:Math.max(1, Math.round(l.yt ? (seg ? seg[1] - seg[0] : l.s) / 60 : m)) };
 });
 const linkUrl = l => l.yt ? `https://www.youtube.com/watch?v=${l.yt}${l.seg && l.seg[0] ? `&t=${l.seg[0]}s` : ""}` : l.u;
 const dayTotal = (n, d) => d < 6 ? 120 : d === 7 && WK[n-1].days ? 90 : 210;
@@ -362,17 +369,19 @@ function dayRow(n, d) {
   return `<a class="dl ${y.done ? "done" : ""}" href="#day/${n}/${d}"><span class="av2">${y.done ? "&#10003;" : d}</span><b style="flex:1;min-width:0">${esc(lesson(n, d).title)}</b>${n === currentWeek() && d === nextDay(n) ? '<span class="tag w">next</span>' : ""}<span class="small mute">${hm(dayTotal(n, d) + paperMin(d))}</span></a>`;
 }
 const paperMin = d => d === 3 ? 90 : d === 6 ? 120 : 0;
+const seen = key => dayS(key).res || {};  // which videos and pages of a day are finished
 function resBtn(key, l, i, on) {
-  const t = l.book ? `Your own copy, about ${l.min} min` : l.yt ? (l.seg ? `Watch ${fmtT(l.seg[0])} to ${fmtT(l.seg[1])}` : `Watch all, ${fmtT(l.s)}`) : `Read, about ${l.min} min`;
-  return `<button class="res-btn ${on ? "on" : ""}" data-res="${key}|${i}"><span class="ty ${l.yt ? "video" : "read"}">${l.yt ? "&#9654;" : "&#8801;"}</span><div style="min-width:0"><b class="small" style="display:block;line-height:1.3">${esc(l.t)}</b><span class="small mute">${t}${l.e || l.book ? "" : " (new tab)"}</span></div></button>`;
+  const t = l.book ? `Your own copy, about ${l.min} min` : l.yt ? (l.seg ? `Watch ${fmtT(l.seg[0])} to ${fmtT(l.seg[1])}` : `Watch all, ${fmtT(l.s)}`) : `${/pgexercises|datalemur/.test(l.u) ? "Practise" : "Read"}, about ${l.min} min`;
+  return `<button class="res-btn ${on ? "on" : ""}" data-res="${key}|${i}"><span class="ty ${seen(key)[i] ? "ok" : l.yt ? "video" : "read"}">${seen(key)[i] ? "&#10003;" : l.yt ? "&#9654;" : "&#8801;"}</span><div style="min-width:0"><b class="small" style="display:block;line-height:1.3">${esc(l.t)}</b><span class="small mute">${t}${l.e || l.book ? "" : " (new tab)"}</span></div></button>`;
 }
 function readerHtml(key, idx) {
   const l = dayLinks(key)[idx];
+  const acts = `<button class="btn sm soft wideb" data-wide="1" aria-pressed="${!!S.ml.wide}">${S.ml.wide ? "Show list" : "Wide"}</button><button class="btn sm pri" data-rdone="${key}|${idx}">${dayLinks(key).some((x, i) => i !== idx && !x.extra && !seen(key)[i]) ? "Done, next &rarr;" : "Done &#10003;"}</button>`;
   if (!l) return `<div style="padding:28px"><h3>Gate day: nothing to watch</h3><p>Close your notes and lookups. Start the recorder on your phone, then take the gate, one part at a time.</p><p class="mute">A fail is information: repeat only that part for 1-2 days, then retake it.</p></div>`;
-  const bar = `<div class="bar2"><b style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(l.t)}</b><a class="btn sm soft" href="${esc(linkUrl(l))}" target="_blank" rel="noopener">New tab &#8599;</a></div><div class="small" style="padding:8px 14px"><b>Do this:</b> ${l.by ? `<span class="mute">${esc(l.by)}.</span> ` : ""}${l.seg ? `watch ${fmtT(l.seg[0])} to ${fmtT(l.seg[1])}, then stop. ` : ""}${esc(l.what)}</div>`;
-  if (l.book) return `<div class="bar2"><b style="flex:1">${esc(l.t)}</b></div><div style="padding:22px"><p class="mute">${esc(l.by)}. A printed book, so read it in your own copy.</p><p><b>Do this:</b> ${esc(l.what)}</p><a class="btn sm soft" href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.book)} &#8599;</a> <a class="btn sm soft" href="#books">All books</a></div>`;
+  const bar = `<div class="bar2"><b style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(l.t)}</b><a class="btn sm soft" href="${esc(linkUrl(l))}" target="_blank" rel="noopener">New tab &#8599;</a>${acts}</div><div class="small" style="padding:8px 14px"><b>Do this:</b> ${l.by ? `<span class="mute">${esc(l.by)}.</span> ` : ""}${l.seg ? `watch ${fmtT(l.seg[0])} to ${fmtT(l.seg[1])}, then stop. ` : ""}${esc(l.what)}</div>`;
+  if (l.book) return `<div class="bar2"><b style="flex:1">${esc(l.t)}</b>${acts}</div><div style="padding:22px"><p class="mute">${esc(l.by)}. A printed book, so read it in your own copy.</p><p><b>Do this:</b> ${esc(l.what)}</p><a class="btn sm soft" href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.book)} &#8599;</a> <a class="btn sm soft" href="#books">All books</a></div>`;
   if (l.yt && l.e) return bar + `<iframe src="https://www.youtube-nocookie.com/embed/${esc(l.yt)}?rel=0&enablejsapi=1${l.seg ? `&start=${l.seg[0]}&end=${l.seg[1]}` : ""}" title="${esc(l.t)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
-  if (l.e) return bar + `<iframe sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox" src="${esc(l.u)}" referrerpolicy="no-referrer" title="${esc(l.t)}"></iframe>`;
+  if (l.e) return bar + `<iframe sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox" src="${esc((l.local || l.u).replace(l.local ? /#.*/ : "", ""))}" data-at="${esc((l.local || "").split("#")[1] || "")}" referrerpolicy="no-referrer" title="${esc(l.t)}"></iframe>`;
   return bar + `<div style="padding:28px"><p class="mute">${l.yt ? "This video cannot be played inside the app." : "This site cannot be shown inside another page."} Open it in a new tab, do only the part above, then come back.</p><a class="btn pri" href="${esc(linkUrl(l))}" target="_blank" rel="noopener">Open ${l.yt ? "on YouTube" : "the page"} &#8599;</a></div>`;
 }
 // recall before learning: yesterday, about a week ago, about a month ago; a day with unticked must-knows goes first
@@ -392,9 +401,9 @@ function codeCheck(key) {
       <button class="btn sm pri" style="margin-top:6px" data-ask="${key}|check">Copy check prompt</button><p class="small mute">Public data only: no passwords, keys or private data. The AI cannot run your code, so your own run is the proof.</p></details></div>`;
 }
 function aiPrompt(key, kind) {
-  const [n, d] = key.split("-").map(Number), k = WK[n-1], l = lesson(n, d), c = codeDraft[key] || {}, list = a => a.map((x, i) => `${i+1}. ${x}`).join("\n");
+  const [n, d] = key.split("-").map(Number), k = isPg(key) ? { goal:"PostgreSQL for fraud and data work" } : WK[n-1], l = byKey(key), c = codeDraft[key] || {}, list = a => a.map((x, i) => `${i+1}. ${x}`).join("\n");
   if (kind === "gate") return examiner(k) + `\nMy timed task: ${k.t || "none this week"}\nMy break-it exercise: ${k.b}\nAt the end, ask me to explain what broke and why, then list only the topics I must repeat.`;
-  const base = `I am learning fraud detection with machine learning. This week: ${k.goal}. Today: ${l.title}.\n\nWhat I must be able to explain:\n${list(l.know)}\n\nWhat I build today:\n${list(l.build)}\n\nExpected result: ${l.out}\n\n`;
+  const base = `I am learning fraud detection with machine learning. This week: ${k.goal}. ${isPg(key) ? "Topic" : "Today"}: ${l.title}.\n\nWhat I must be able to explain:\n${list(l.know)}\n\nWhat I build today:\n${list(l.build)}\n\nExpected result: ${l.out}\n\n`;
   return base + { teach:"Teach me today's must-know points, one at a time, in simple English. For each: a plain explanation in at most 5 sentences, one small example with fraud numbers, then ONE question to me. Wait for my answer and correct it before you go on. Stay on these points only. If you are not sure about a fact, say so. Do not write my build code.",
     quiz:"Quiz me on the must-know points without notes. Ask ONE question at a time, mixing 'explain it', 'what would happen if' and 'find the mistake'. Do not hint before I answer. After each answer say exactly what was wrong or missing. After 6 questions, list the points I must study again.",
     stuck:"I am stuck on the build. Do not give me the solution or finished code. Ask me what I expected, what happened and what I tried. Then give ONE thing to check. Continue until I find the cause myself.\n\nMy problem: [write it here, with the error message]",
@@ -409,6 +418,8 @@ function askAi(key, kind) {
     if (w) { box.innerHTML = ""; toast(`Prompt copied. Paste it into ${name}.`); } else show("Prompt copied. Your browser blocked the window, so open it here:");
   }, () => show("Copy failed. Select this text and copy it yourself:"));
 }
+const noteBox = key => `<div class="card"><label class="small"><b>Notes while you learn</b><textarea data-dn="${key}" placeholder="One idea, one question. Goes into your public notes.md." style="min-height:56px;margin-top:6px">${esc(dayS(key).note || "")}</textarea></label></div>`;
+const pgHint = (n, d) => { const t = Object.values(SQLT).find(t => t.pg === n); return t && PG[n][0] === d ? `<a class="card dl" style="border:0" href="#postgres/${t.id}"><span class="av2">SQL</span><b style="flex:1">PostgreSQL topic: ${esc(t.title)}</b><span class="small mute">video and practice &rarr;</span></a>` : ""; };
 // the steps of a day, with the plan's time split; every step can be opened at any time
 function steps(n, d) {
   const key = `${n}-${d}`, l = lesson(n, d), learn = learnMin(key), read = l.links.length > 0, isR = R_WEEKS.includes(n), out = [];
@@ -442,7 +453,7 @@ function stepBody(n, d) {
   const go = d < 7 ? `#day/${n}/${d+1}` : n < LAST ? `#day/${n+1}/1` : "#dashboard";
   const body = {
     warm: () => box(h(l.gate ? "The whole week, from memory" : "What do you still remember?", "Say 2 things about each, aloud. Then open it and check.") + (l.gate ? [1,2,3,4,5,6].map(i => `${n}-${i}`) : warmups(n, d)).map(recall).join("")),
-    learn: () => box(h(l.gate ? "Reading" : "Learn", l.gate ? "Then write 3 lines about it in your note at the end." : "Go from top to bottom.") + `<div class="rl" style="gap:6px">${btns(false)}</div>${extra ? `<details style="margin-top:12px" ${links[last] && links[last].extra ? "open" : ""}><summary class="small">Extra: only if you have time or are stuck (${extra})</summary><div class="rl" style="gap:6px;margin-top:8px">${btns(true)}</div></details>` : ""}`) + (l.gate && !nlm ? "" : aiRow(key, l.gate ? [] : [["teach", "Teach me"]], nlm)),
+    learn: () => box(h(l.gate ? "Reading" : "Learn", l.gate ? "Then write 3 lines about it in your note at the end." : "Go from top to bottom.") + `<div class="rl" style="gap:6px">${btns(false)}</div>${extra ? `<details style="margin-top:12px" ${links[last] && links[last].extra ? "open" : ""}><summary class="small">Extra: only if you have time or are stuck (${extra})</summary><div class="rl" style="gap:6px;margin-top:8px">${btns(true)}</div></details>` : ""}`) + pgHint(n, d) + noteBox(key) + (l.gate && !nlm ? "" : aiRow(key, l.gate ? [] : [["teach", "Teach me"]], nlm)),
     know: () => box(`<div class="know">${h(`Can you explain these?`, "Tick only what you can say aloud without looking. The rest comes back in your warm-ups.")}${l.know.map((a, i) => `<label><input type="checkbox" data-know="${key}|${i}" ${kn[i] ? "checked" : ""}><span>${esc(a)}</span></label>`).join("")}</div>`) + aiRow(key, [["quiz", "Quiz me"], ["teach", "Teach me"]]),
     build: () => box(`${h("Build")}<ol style="margin:6px 0 12px 20px;padding:0">${l.build.map(b => `<li style="margin:6px 0">${esc(b)}</li>`).join("")}</ol><div class="res"><b>Finished when:</b> ${esc(l.out)}</div><label style="display:flex;gap:8px;margin-top:12px"><input type="checkbox" data-built="${key}" ${y.built ? "checked" : ""}> I built it and can explain every line.</label>${k.days && k.days[d-1][2] ? `<details class="small" style="margin-top:10px"><summary>From the plan</summary><p>${esc(k.days[d-1][2])}</p></details>` : ""}`) + aiRow(key, [["stuck", "I am stuck (hints only)"]]) + codeCheck(key),
     paper: () => paperCard(n, d === 3 ? " today: 1.5 h" : " today: 2 h, finish the week's task"),
@@ -451,7 +462,7 @@ function stepBody(n, d) {
     log: () => logCard(n) + postCard(n) + careerCard(n) + (n === 1 && PV.profile ? card('<b>LinkedIn profile hour</b><p class="small">The list is on the LinkedIn page.</p><a class="btn sm soft" href="#posts">Open it</a>') : ""),
     finish: () => { const miss = missing(n, d);
       return box(`${h(y.done ? "Day finished" : "Finish the day", y.done ? "" : "Two lines are enough.")}<textarea data-dn="${key}" aria-label="Note" placeholder="What did I learn? What broke? What is still unclear?">${esc(y.note || "")}</textarea><div class="small mute">Goes into your public notes.md, so no private details.</div>`)
-        + (l.gate && openItems(n).length ? box(`<b>Still open this week</b>${checklist(n, openItems(n))}`) : "") + (l.gate ? rolled(n) : "")
+        + (l.gate && openItems(n).length ? box(`<b>Still open this week</b>${checklist(n, openItems(n))}`) : "") + (l.gate && openMust(n).length ? box(`<b>PostgreSQL must topics still open</b><p class="small mute" style="margin:4px 0">Learn these before you add a new one.</p>${openMust(n).slice(0, 4).map(t => topicRow(t)).join("")}`) : "") + (l.gate ? rolled(n) : "")
         + (y.done ? box(`<a class="btn pri" href="${go}">${n === LAST && d === 7 ? "Back to Today" : "Next day &rarr;"}</a> <a class="btn soft" href="#dashboard">Stop for today</a> <button class="btn soft" data-undo="${key}">Undo</button>`)
           : `${miss ? `<div class="card small"><b>Not ticked yet:</b> ${miss}. You can go back, or finish anyway.</div>` : ""}<button class="btn pri nextb" data-finish="${key}">${miss ? "Finish anyway" : "Finish day"}</button>`); },
   }[id]();
@@ -467,7 +478,7 @@ function vRoom(n, d) {
   if (!WK[n-1] || !(d >= 1 && d <= 7)) return "<p>No such day.</p>";
   const key = `${n}-${d}`, last = Math.min(dayS(key).last || 0, Math.max(0, dayLinks(key).length - 1));
   setTimeout(() => roomProgress(key));
-  return `<div class="dh card" id="dh">${dayHead(n, d)}</div><div class="room ${showsReader(n, d) ? "" : "solo"}" id="room"><div class="rl" id="rl" data-key="${key}">${stepBody(n, d)}</div><div class="reader card" style="padding:0" id="reader">${readerHtml(key, last)}</div></div>`;
+  return `<div class="dh card" id="dh">${dayHead(n, d)}</div><div class="room ${showsReader(n, d) ? "" : "solo"} ${S.ml.wide ? "wide" : ""}" id="room"><div class="rl" id="rl" data-key="${key}">${stepBody(n, d)}</div><div class="reader card" style="padding:0" id="reader">${readerHtml(key, last)}</div></div>`;
 }
 // repaint the day without touching the video or page on the right
 function paintDay(n, d) {
@@ -475,6 +486,7 @@ function paintDay(n, d) {
   const f = $("#reader iframe"); if (!show && f && f.src.includes("youtube-nocookie")) f.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', "https://www.youtube-nocookie.com");  // a hidden video must not keep playing
 }
 function roomProgress(key) {
+  if (isPg(key)) return;
   const [n, d] = key.split("-").map(Number), l = lesson(n, d), c = $("#knc");
   document.querySelectorAll(".stepper button").forEach(b => b.classList.toggle("ok", stepDone(n, d, b.dataset.step)));
   if (c) c.textContent = `${l.know.filter((_, i) => (dayS(key).know || [])[i]).length} of ${l.know.length}`;
@@ -553,11 +565,37 @@ const vCoach = () => `${head("Learn with AI", "AI may write code, but you explai
   <div class="card"><b>This week's examiner (Week ${currentWeek()})</b><pre id="pex">${esc(examiner(WK[currentWeek()-1]))}</pre><button class="btn sm soft" data-copy="pex">Copy</button></div>
   ${PROMPTS.map((p,i) => card(`<details><summary><b>${esc(p[0])}</b></summary><pre id="p${i}">${esc(p[1])}</pre><button class="btn sm soft" data-copy="p${i}">Copy</button></details>`)).join("")}`;
 function vBooks() {
-  const row = (n, d, a, b) => `<tr><td style="white-space:nowrap"><a href="#day/${n}/${d}">Week ${n}</a></td><td>${a}</td>${b ? `<td>${b}</td>` : ""}</tr>`, cur = currentWeek();
-  return head("Books and SQL", "One book at a time, on the gate day. PostgreSQL: 20 minutes a week, inside a build.")
+  const row = (n, d, a) => `<tr><td style="white-space:nowrap"><a href="#day/${n}/${d}">Week ${n}</a></td><td>${a}</td></tr>`, cur = currentWeek();
+  return head("Books", "One book at a time, on the gate day.")
     + BOOKS.map((b, i) => { const l = LINKS[b.key], on = cur >= b.from && cur <= b.to;
-      return card(`<b>${i+1}. ${esc(l.t)}</b> <span class="tag ${on ? "w" : "g"}">${on ? "now" : `Weeks ${b.from} to ${b.to}`}</span><p class="small" style="margin:6px 0"><b>${b.stage}.</b> ${esc(b.why)}</p><p class="small mute" style="margin:0 0 6px">${esc(b.get)} <a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.book)}</a></p><details ${on ? "open" : ""}><summary class="small">What to read each week</summary><table class="small">${Object.keys(BOOK).filter(n => n >= b.from && n <= b.to).map(n => row(n, 7, esc(BOOK[n][1]))).join("")}</table></details>`); }).join("")
-    + card(`<b>PostgreSQL: one database for every project</b><p class="small" style="margin:6px 0">It starts in Week 1 (days 3 and 4). After that, each week adds one skill on the data you are using.</p><details><summary class="small">Skill of each week</summary><table class="small">${Object.entries(PG).map(([n, p]) => row(n, p[0], `<b>${esc(p[1])}</b>`, esc(p[2]))).join("")}</table></details>`);
+      return card(`<b>${i+1}. ${esc(l.t)}</b> <span class="tag ${on ? "w" : "g"}">${on ? "now" : `Weeks ${b.from} to ${b.to}`}</span><p class="small" style="margin:6px 0"><b>${b.stage}.</b> ${esc(b.why)}</p><p class="small mute" style="margin:0 0 6px">${esc(b.get)} <a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.book)}</a></p><details ${on ? "open" : ""}><summary class="small">What to read each week</summary><table class="small">${Object.keys(BOOK).filter(n => n >= b.from && n <= b.to).map(n => row(n, 7, esc(BOOK[n][1]))).join("")}</table></details>`); }).join("");
+}
+// ---------- PostgreSQL path: topics by importance ----------
+const LVL = { m:["Must learn","Learn these at any cost. Watch, read, practise."], g:["Good to know","After the must topics of the same week."], r:["Just recognise","One sentence each is enough."] };
+const topics = lvl => Object.values(SQLT).filter(t => !lvl || t.lvl === lvl), tDone = t => !!dayS("pg-" + t.id).done;
+const tMin = t => learnMin("pg-" + t.id) + (t.build.length ? 20 : 0);
+const nextTopic = () => ["m", "g", "r"].map(k => topics(k).find(t => !tDone(t))).find(Boolean) || null;
+const openMust = n => topics("m").filter(t => t.w <= n && !tDone(t));
+const topicRow = (t, nx) => `<a class="dl tp ${tDone(t) ? "done" : ""}" href="#postgres/${t.id}"><span class="av2">${tDone(t) ? "&#10003;" : ""}</span><span style="flex:1;min-width:0"><b>${esc(t.title)}</b><span class="small mute" style="display:block">${esc(t.why)}</span></span>${nx === t ? '<span class="tag w">next</span>' : ""}${nx === undefined ? `<span class="tag ${t.lvl === "m" ? "must" : ""}">${LVL[t.lvl][0]}</span>` : ""}<span class="small mute" style="white-space:nowrap">Week ${t.w} &middot; ${hm(tMin(t))}</span></a>`;
+function vPostgres(id) {
+  if (SQLT[id]) return vTopic(SQLT[id]);
+  const nx = nextTopic(), must = topics("m"), ok = must.filter(tDone).length;
+  return head("PostgreSQL", "One topic at a time, most important first.")
+    + (nx ? `<div class="card dark" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><div style="flex:1;min-width:200px"><div class="small">Next: ${LVL[nx.lvl][0].toLowerCase()} &middot; ${hm(tMin(nx))}</div><b style="font-size:22px">${esc(nx.title)}</b><div class="pbar" role="img" aria-label="${ok} of ${must.length} must topics learned"><i style="width:${ok / must.length * 100}%"></i></div><div class="small">${ok} of ${must.length} must topics learned</div></div><a class="btn" style="background:#fff;color:var(--g1)" href="#postgres/${nx.id}">Open</a></div>` : card("<b>All topics learned.</b>"))
+    + Object.entries(LVL).map(([k, [name, sub]]) => card(`<details ${k === "m" ? "open" : ""}><summary><b>${name}</b> <span class="small mute">${topics(k).filter(tDone).length} of ${topics(k).length}. ${sub}</span></summary><div style="margin-top:6px">${topics(k).map(t => topicRow(t, nx)).join("")}</div></details>`)).join("");
+}
+function vTopic(t) {
+  const key = "pg-" + t.id, y = dayS(key), links = dayLinks(key), list = topics(), nx = list[list.indexOf(t) + 1], last = Math.min(y.last || 0, links.length - 1);
+  const btns = ex => links.map((x, i) => x.extra === ex ? resBtn(key, x, i, i === last) : "").join(""), box = html => `<div class="card">${html}</div>`;
+  return `<div class="dh card"><div class="dhr"><a class="btn sm soft" href="#postgres">&larr; PostgreSQL</a><h1>${esc(t.title)}<span><i class="tag ${t.lvl === "m" ? "must" : ""}" style="font-style:normal">${LVL[t.lvl][0]}</i>Week ${t.w} &middot; ${hm(tMin(t))}</span></h1>${timerBar()}</div></div>
+  <div class="room ${S.ml.wide ? "wide" : ""}" id="room"><div class="rl" id="rl">
+    ${box(`<p style="margin:0"><b>Why:</b> ${esc(t.why)}</p>`)}
+    ${box(`<h2>1. Watch and read</h2><div class="rl" style="gap:6px">${btns(false)}</div>${links.some(x => x.extra) ? `<details style="margin-top:10px"><summary class="small">Extra</summary><div class="rl" style="gap:6px;margin-top:8px">${btns(true)}</div></details>` : ""}`)}
+    ${t.build.length ? box(`<h2>2. Do it</h2><p style="margin:0">${esc(t.build[0])}</p>${t.pg ? `<a class="small" href="#day/${t.pg}/${PG[t.pg][0]}">This is the task of Week ${t.pg}, Day ${PG[t.pg][0]}. If you did it there, do not repeat it.</a>` : ""}`) : ""}
+    ${box(`<div class="know"><h2>${t.build.length ? "3. " : "2. "}You know it when</h2>${t.know.map((a, i) => `<label><input type="checkbox" data-know="${key}|${i}" ${(y.know || [])[i] ? "checked" : ""}><span>${esc(a)}</span></label>`).join("")}</div>`)}
+    ${noteBox(key)}${aiRow(key, [["teach", "Teach me"], ["quiz", "Quiz me"], ...(t.build.length ? [["stuck", "I am stuck"]] : [])])}
+    ${y.done ? `<button class="btn soft nextb" data-tdone="${t.id}">Learned &#10003; (undo)</button>` : `<button class="btn pri nextb" data-tdone="${t.id}">I learned this</button>`}${nx ? `<a class="btn soft nextb" href="#postgres/${nx.id}">Next topic: ${esc(nx.title)} &rarr;</a>` : ""}
+  </div><div class="reader card" style="padding:0" id="reader">${readerHtml(key, last)}</div></div>`;
 }
 const vResources = () => `${head("Resources", "One per topic. No new topics.")}<div class="card"><ul>${P.resources.map(([t,u]) => `<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("")}</ul></div>`;
 function vId() {
@@ -595,7 +633,7 @@ const vHelp = () => `${head("Rules", "How the plan runs.")}<div class="card"><ul
   <li><b>Study rules:</b> build before reading more; no new topics; AI may write code but you explain every line; exams and college come first; if behind, cut scope, never add hours; be brutally honest.</li></ul></div>`;
 function vSearch(q) {
   const s = q.toLowerCase(), out = WK.filter(k => [k.goal, k.topics, ...k.task, ...k.q, k.t, k.b, k.post[1], wk(k.n).note, wk(k.n).broke, ...(k.days || []).flat()].join(" ").toLowerCase().includes(s));
-  return `${head("Search", `Results for "${esc(q)}"`)}${out.map(k => `<a class="card" style="display:block;margin-bottom:8px;text-decoration:none;color:inherit" href="#week/${k.n}"><b>Week ${k.n}</b> ${esc(k.goal)}<div class="small mute">${esc(k.topics)}</div></a>`).join("") + Object.entries(LESSONS).filter(([key, l]) => [l.title, ...l.know, ...l.build, l.out, ...l.links.map(x => LINKS[x[0]].t), dayS(key).note].join(" ").toLowerCase().includes(s)).map(([key, l]) => { const [n, d] = key.split("-"); return `<a class="card" style="display:block;margin-bottom:8px;text-decoration:none;color:inherit" href="#day/${n}/${d}"><b>Week ${n}, Day ${d}</b> ${esc(l.title)}</a>`; }).join("") || '<p class="mute">No matches.</p>'}`;
+  return `${head("Search", `Results for "${esc(q)}"`)}${out.map(k => `<a class="card" style="display:block;margin-bottom:8px;text-decoration:none;color:inherit" href="#week/${k.n}"><b>Week ${k.n}</b> ${esc(k.goal)}<div class="small mute">${esc(k.topics)}</div></a>`).join("") + topics().filter(t => [t.title, t.why, ...t.know, ...t.build].join(" ").toLowerCase().includes(s)).map(t => `<div class="card" style="margin-bottom:8px">${topicRow(t)}</div>`).join("") + Object.entries(LESSONS).filter(([key, l]) => [l.title, ...l.know, ...l.build, l.out, ...l.links.map(x => LINKS[x[0]].t), dayS(key).note].join(" ").toLowerCase().includes(s)).map(([key, l]) => { const [n, d] = key.split("-"); return `<a class="card" style="display:block;margin-bottom:8px;text-decoration:none;color:inherit" href="#day/${n}/${d}"><b>Week ${n}, Day ${d}</b> ${esc(l.title)}</a>`; }).join("") || '<p class="mute">No matches.</p>'}`;
 }
 
 // ---------- router and events ----------
@@ -604,12 +642,12 @@ function route(keepScroll) {
   const rl = $("#rl"), opened = keepScroll ? [...document.querySelectorAll("#view details")].map(x => x.open) : [];
   const reopen = () => { const ds = document.querySelectorAll("#view details"); if (ds.length === opened.length) ds.forEach((x, i) => x.open = opened[i]); };  // a tick must not fold a section you opened
   if (keepScroll && p === "day" && rl && rl.dataset.key === `${a}-${b}`) { paintDay(+a, +b); reopen(); return; }
-  switch (p) { case "day": html = vRoom(+a, +b); break; case "week": html = vWeek(+a, b); break; case "tasks": html = vWeek(currentWeek()); break; case "calendar": html = vCalendar(); break; case "roadmap": html = vRoadmap(); break; case "paper": html = vPaper(); break; case "career": html = vCareer(); break; case "books": html = vBooks(); break; case "progress": html = vProgress(); break; case "log": html = vLog(); break;
+  switch (p) { case "day": html = vRoom(+a, +b); break; case "week": html = vWeek(+a, b); break; case "tasks": html = vWeek(currentWeek()); break; case "calendar": html = vCalendar(); break; case "roadmap": html = vRoadmap(); break; case "paper": html = vPaper(); break; case "career": html = vCareer(); break; case "books": html = vBooks(); break; case "postgres": html = vPostgres(a); break; case "progress": html = vProgress(); break; case "log": html = vLog(); break;
     case "notes": html = vNotes(); break; case "posts": html = vPosts(a); break; case "coach": html = vCoach(); break; case "resources": html = vResources(); break; case "id": html = vId(); break;
     case "settings": html = vSettings(); break; case "help": html = vHelp(); break; case "search": html = vSearch(decodeURIComponent(a || "")); break; default: html = vToday(); }
   const g = groupOf(p);
-  $(".frame").classList.toggle("focus", p === "day");  // a day hides the menu so the video gets the room
-  $("#view").innerHTML = (TABS[g] ? tabs(TABS[g], p) : "") + html; paintNav(["week", "day", "tasks"].includes(p) ? (p === "tasks" || +a === currentWeek() ? "dashboard" : "roadmap") : g); reopen(); if (!keepScroll) scrollTo(0, 0);
+  $(".frame").classList.toggle("focus", p === "day" || (p === "postgres" && !!SQLT[a]));  // a day or topic hides the menu so the video gets the room
+  $("#view").innerHTML = (TABS[g] && !(p === "postgres" && SQLT[a]) ? tabs(TABS[g], p) : "") + html; paintNav(["week", "day", "tasks"].includes(p) ? (p === "tasks" || +a === currentWeek() ? "dashboard" : "roadmap") : g); reopen(); if (!keepScroll) scrollTo(0, 0);
 }
 function saveAndPaint() { save(); route(true); }
 document.addEventListener("change", e => { const t = e.target, d = t.dataset;
@@ -637,6 +675,12 @@ document.addEventListener("click", e => { const t = e.target.closest("button") |
   if (d.copy) cp($("#" + d.copy).textContent);
   if (d.copypost) cp(S.ml.posts[d.copypost].text);
   if (d.res) { const [key, i] = d.res.split("|"); dayW(key).last = +i; save(); $("#reader").innerHTML = readerHtml(key, +i); document.querySelectorAll(".res-btn").forEach(b => b.classList.toggle("on", b.dataset.res === d.res)); if (innerWidth <= 1000) $("#reader").scrollIntoView({ behavior:"smooth" }); }
+  if (d.wide) { S.ml.wide = !S.ml.wide; save(); $("#room").classList.toggle("wide", S.ml.wide); document.querySelectorAll(".wideb").forEach(b => { b.textContent = S.ml.wide ? "Show list" : "Wide"; b.setAttribute("aria-pressed", S.ml.wide); }); }
+  if (d.rdone) { const [key, s] = d.rdone.split("|"), i = +s, y = dayW(key), all = dayLinks(key); (y.res = y.res || {})[i] = true; markActive();
+    const left = all.map((x, j) => j).filter(j => !all[j].extra && !y.res[j]), nx = left.find(j => j > i) ?? left[0]; if (nx !== undefined) y.last = nx; save();
+    document.querySelectorAll(".res-btn").forEach(b => { const j = +b.dataset.res.split("|")[1], ty = b.querySelector(".ty"); b.classList.toggle("on", j === (y.last || 0)); if (y.res[j]) { ty.className = "ty ok"; ty.innerHTML = "&#10003;"; } });
+    if (nx !== undefined) $("#reader").innerHTML = readerHtml(key, nx); else { if (S.ml.wide) { S.ml.wide = false; save(); $("#room").classList.remove("wide"); } $("#reader").innerHTML = readerHtml(key, i); toast("All videos and pages done. Now say it in your own words."); } }
+  if (d.tdone) { const y = dayW("pg-" + d.tdone); if (y.done) delete y.done; else if (SQLT[d.tdone].know.some((_, i) => !(y.know || [])[i])) { toast("First tick what you can say aloud. If you cannot say it yet, learn it once more.", 5000); return; } else { y.done = today(); markActive(); toast(pick(PRAISE)); } saveAndPaint(); }
   if (d.ask) askAi(...d.ask.split("|"));
   if (d.nlm) cp(dayLinks(d.nlm).filter(l => !l.book).map(linkUrl).join("\n"));
   if (d.step) goStep(d.step, d.from);
@@ -664,7 +708,9 @@ $("#q").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.val
 document.addEventListener("keydown", e => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "f" && $("#q").offsetParent) { e.preventDefault(); $("#q").focus(); } });
 $("#ic-search").innerHTML = ic("search");
 window.addEventListener("hashchange", () => route());
-load().then(() => { route(); pollGh(); pollUpd(); setInterval(pollGh, 15000); setInterval(pollUpd, 6 * 3600 * 1000); });
+// show the local manual in the app's own reading style
+document.addEventListener("load", e => { if (e.target.tagName !== "IFRAME" || !(e.target.getAttribute("src") || "").startsWith("/pgdocs/")) return; const doc = e.target.contentDocument; if (!doc) return; const st = doc.createElement("style"); st.textContent = "body{font:16px/1.65 -apple-system,Segoe UI,sans-serif!important;box-sizing:border-box;max-width:800px;margin:0 auto!important;padding:20px 24px 60px!important;color:#1b2420}.navheader,.navfooter{display:none}table{display:block;overflow-x:auto;max-width:100%}pre,code{font:14px/1.5 ui-monospace,Menlo,monospace!important}pre{background:#f3f6f4!important;border:1px solid #dfe5e1!important;border-radius:10px;padding:12px!important;overflow:auto}table{border-collapse:collapse}td,th{border:1px solid #dfe5e1;padding:6px 9px;vertical-align:top}h1,h2{font-size:24px;line-height:1.25}h3{font-size:18px}a{color:#0f6b43}"; doc.head.append(st); const at = e.target.dataset.at && doc.getElementById(e.target.dataset.at); if (at && !e.target.dataset.went) { e.target.dataset.went = 1; e.target.contentWindow.scrollTo(0, at.getBoundingClientRect().top - 12); } }, true);  // scrolls only the manual, not the app around it
+Promise.all([load(), fetch("/pgdocs/index.html").then(r => pgDocs = r.ok, () => {})]).then(() => { route(); pollGh(); pollUpd(); setInterval(pollGh, 15000); setInterval(pollUpd, 6 * 3600 * 1000); });
 </script>
 </body>
 </html>
