@@ -2,6 +2,14 @@
 Rule: updates ADD or FIX content. They never delete or reset your progress, notes or posts (those live in the separate data folder).
 Never renumber weeks or days; new content gets new ids at the end.
 
+## 2.1.0
+- New: a page for every day of all 34 weeks: exact videos (start and end times), exact pages, must-know list, build steps, expected result and time split. All on one screen, with the video or page on the right.
+- New: AI help per day (teach me, quiz me, hints only, check my code, gate examiner, links for NotebookLM). It copies a prompt and opens Claude, ChatGPT, DeepSeek or Qwen. No API key; your code is not saved.
+- New: Continue button, daily warm-ups from earlier days (unticked points first), day notes in notes.md, one domain page per week from Week 11.
+- New: tools/corrupt_paysim.py makes the messy Week 1 file.
+- Fix: stopping a timer that ran for more than 4 hours asks how long you really studied.
+- Day progress is stored under `ml.day` in progress.json; everything you had before is unchanged.
+
 ## 2.0.0
 - New content: the Fraud ML plan (34 weeks: 29 core + 5 optional, with a paper track) replaces the 26-week AI engineering plan. The old content and the old setup prompt were deleted; git history before 2.0.0 (commit a67c7a5) still has them.
 - New: start date (all dates derive from it), weekly gate with pass/fail per part, roll-over, spaced review, paper track, career view (from a private file), weekly log, LinkedIn drafts per week.
