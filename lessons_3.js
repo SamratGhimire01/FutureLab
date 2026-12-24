@@ -507,3 +507,91 @@ window.DOMAIN = {
  33:["r.fairml","Read the introduction. What could go wrong if a graph model blocks people because of their neighbours?"],
  34:["r.radarml","Skim once more. Write the 5 ideas you will use in your first job."],
 };
+
+// ===== BOOKS: one book at a time, read on the gate day =====
+// BOOK[week] = [book key in links.js, what to read, minutes]. Printed books: the learner uses a legal copy. Page numbers of the fraud book come from the publisher's contents list.
+// Weeks 25-29 keep the DOMAIN page next to the book (40 + 20 min); in other weeks from 11 the DOMAIN page is an extra.
+window.BOOKS = [
+ { key:"b.audit", from:2, to:10, stage:"Phase 1", why:"First, because the paper needs auditor rules in its week 5, and because auditors think about fraud as risk, control and evidence.", get:"Use the official ICAN book for CAP II Paper 2, Audit and Assurance (your own copy or a borrowed one). Chapter numbers differ between editions, so search by topic. You are not preparing for the exam: skip the rest." },
+ { key:"b.fraud", from:11, to:24, stage:"Phases 2 and 3", why:"Second, because each chapter sits next to the same topic in your study week, after you have built the first models.", get:"Buy it or borrow it from a library. Read the ideas and one worked example; skip long derivations. Chapter 5 (networks) waits for the graph weeks." },
+ { key:"b.fin", from:25, to:29, stage:"Phase 4", why:"Third, just before interviews, so you can talk about money and risk with the business side.", get:"Use the official ICAN book for CAP II Paper 4. In the new syllabus the paper is called Management Accounting and Financial Management. Read only the topics below." },
+ { key:"b.fraud", from:30, to:34, stage:"Phase 5", why:"Last: chapter 5 on networks, together with your graph project.", get:"The same fraud book, pages 207 to 277." },
+];
+window.BOOK = {
+ 2:["b.audit","Topic: what an audit is, assurance, and professional scepticism. Write 3 lines: what does an auditor promise, and what not?",45],
+ 3:["b.audit","Topic: fraud and error, and the auditor's responsibility for fraud (NSA 240). Write the difference between fraud and error with one example each.",45],
+ 4:["b.audit","Topic: audit risk: inherent, control and detection risk (NSA 315). Compare each one with something in your fraud model.",45],
+ 5:["b.audit","Topic: internal control: its parts, its limits, and how people get around it. Write 6 red flags for your paper's rules. If you already have the fraud book, add pages 48 to 51 (Benford's law).",45],
+ 6:["b.audit","Topic: analytical procedures. Write one comparison an auditor would make that you could code as a rule.",45],
+ 7:["b.audit","Topic: audit evidence and assertions (NSA 500). Which evidence would convince you that one flagged entry is wrong?",45],
+ 8:["b.audit","Topic: materiality and sampling (NSA 320 and 530). Compare choosing a sample with choosing your top 100 alerts.",45],
+ 9:["b.audit","Topic: transaction cycles: sales, purchases, payroll. For each, write one fraud and the control that should stop it.",45],
+ 10:["b.audit","Topic: conclusions and reporting. Then close the book and write one page: what an auditor can use from your model.",45],
+ 11:["b.fraud","Chapter 1, pages 1 to 19: what fraud is, detection and prevention, data-driven detection.",60],
+ 12:["b.fraud","Chapter 1, pages 19 to 34: techniques, the fraud cycle, the process model, the fraud data scientist.",60],
+ 13:["b.fraud","Chapter 2, pages 37 to 53: data sources, sampling, Benford's law, missing values.",60],
+ 14:["b.fraud","Chapter 2, pages 53 to 68: outliers, red flags, categories, weights of evidence, variable selection. Then chapter 4, pages 127 to 133: logistic regression.",60],
+ 15:["b.fraud","Chapter 4, pages 136 to 144 (decision trees) and 164 to 168 (ensembles).",60],
+ 16:["b.fraud","Chapter 4, pages 121 to 125 (what is the target?) and 172 to 188 (evaluating models).",60],
+ 17:["b.fraud","Chapter 4, pages 189 to 201: skewed data, sampling, SMOTE, adjusting probabilities, cost. Compare with your own Week 5 result.",60],
+ 18:["b.fraud","Chapter 6, pages 279 to 281 (the model life cycle) and 302 to 312 (backtesting: data, model, calibration).",60],
+ 19:["b.fraud","Chapter 6, pages 281 to 301: showing the model, choosing whom to investigate, alerts and cases, visual analytics.",60],
+ 20:["b.fraud","Chapter 4, pages 144 to 155: neural networks, and opening the black box.",60],
+ 21:["b.fraud","Chapter 3, pages 77 to 89: outliers, break-point analysis, peer groups, association rules.",60],
+ 22:["b.fraud","Chapter 3, pages 89 to 94 (distance) and 104 to 118 (k-means to one-class SVM).",60],
+ 23:["b.fraud","Chapter 7, pages 313 to 319 (data quality, privacy) and 326 to 329 (expected and unexpected loss).",60],
+ 24:["b.fraud","Chapter 7, pages 334 to 338 (cost, return, build or buy) and 344 to 346 (fraud governance). Then write one page: what the book does differently from you.",60],
+ 25:["b.fin","Topic: the goal of financial management, markets, time value of money. Work out one present value by hand.",40],
+ 26:["b.fin","Topic: working capital and the cash cycle. What does a late chargeback do to a merchant's cash?",40],
+ 27:["b.fin","Topic: cost of capital and sources of finance. Calculate one weighted average cost of capital.",40],
+ 28:["b.fin","Topic: investment decisions: NPV and payback. Judge your fraud model as an investment, with your Week 5 costs.",40],
+ 29:["b.fin","Topic: business and financial risk, and how it is managed. Where does fraud loss belong?",40],
+ 30:["b.fraud","Chapter 5, pages 207 to 222: networks, their parts, how to represent them.",60],
+ 31:["b.fraud","Chapter 5, pages 222 to 238: is fraud social? Homophily and neighbourhood metrics.",60],
+ 32:["b.fraud","Chapter 5, pages 238 to 254: centrality, and spreading a score through a network.",60],
+ 33:["b.fraud","Chapter 5, pages 254 to 270: communities of fraudsters, bipartite and multipartite graphs.",60],
+ 34:["b.fraud","Chapter 5, pages 270 to 277: the Gotcha! case study. Compare it with your project 4.",60],
+};
+
+// ===== POSTGRESQL: one database for the whole plan =====
+// PG[week] = [day, skill, must-know, 20-minute task inside that day's build time, link key, what to read]. Added at the END of the day's lists, never reordered. Week 1 days 3-4 are the start.
+window.PG = {
+ 2:[2,"Constraints","A constraint (NOT NULL, CHECK, PRIMARY KEY) refuses bad rows whoever writes them","Create the payments table again with a primary key, NOT NULL and CHECK (amount >= 0). Insert 3 bad rows and read each error","r.pgcon","Only check, not-null and primary key."],
+ 3:[1,"Loading and joining","A LEFT JOIN keeps every payment, even without identity data; the row count must not change","From Pandas, save two small CSVs: payments (TransactionID, isFraud, TransactionDT, TransactionAmt, ProductCD, card1) and identity (TransactionID, DeviceType). Load both with \\copy, LEFT JOIN them, and check that the row count equals the payments table","r.pgjoin","Only the left outer join."],
+ 4:[5,"Past-only features","A frame that ends at 1 PRECEDING leaves the current row out; add TransactionID to ORDER BY so ties have a fixed order","In SQL, for each card1: number of earlier payments and their average amount. Compare 100 rows with your Pandas version","r.pgwin","Only the table of functions and the notes under it."],
+ 5:[2,"Counting with FILTER","count(*) FILTER (WHERE ...) counts several cases in one pass over the table","Load validation scores into a table scores (transaction_id, amount, is_fraud, score). With generate_series and FILTER, get missed fraud and false alarms for 20 thresholds. They must match your Python curve","r.pgexpr","Only aggregate expressions, the part on FILTER."],
+ 6:[4,"JSONB","jsonb stores a list inside a row; use it for things that vary, and normal columns for things you filter on","Save the reason codes of 100 flagged rows as a jsonb list. Use jsonb_array_elements_text to count the most common reason","r.pgjson","Only the introduction, up to the examples."],
+ 7:[2,"Safe queries from Python","Pass values as parameters; building SQL with an f-string allows SQL injection","With psycopg, write get_history(card1) that returns the count and average of earlier payments. Pass the value as a parameter and test it with the input: 1 OR 1=1","r.psyparam","The part on passing parameters and the danger of SQL injection."],
+ 8:[5,"Postgres in Docker","A container's files are lost when it is removed; a volume keeps the database","Run the official postgres image with a named volume and a test password from an environment variable. Create a table, remove the container, start a new one with the same volume, and find your table","r.pgdock","Only how to start an instance, and where to store data."],
+ 9:[3,"Writing safely","ON CONFLICT DO NOTHING makes a repeated request harmless","Create the table predictions (request_id primary key, created_at, score, decision, model_version). Insert each prediction, send one request twice, and find one row. If your host has no Postgres, load its log file into this table on your Mac","r.pgins","Only the ON CONFLICT part and its examples."],
+ 10:[2,"Reading a query plan","EXPLAIN ANALYZE runs the query and shows real time; a sequential scan is not always bad","Run EXPLAIN ANALYZE for one receiver in your Week 1 table, with and without the index on (nameDest, step). Note scan type and time","r.pgexplain","Only the first examples and the part on EXPLAIN ANALYZE."],
+ 11:[1,"Statistics in SQL","percentile_cont needs WITHIN GROUP (ORDER BY ...); a large gap between mean and median shows skew","Get count, mean, median, 99th percentile and standard deviation of the amount for fraud and non-fraud. Match Pandas","r.pgagg","Only the statistical and ordered-set tables."],
+ 12:[3,"Comparing two lists","INTERSECT gives rows in both lists; EXCEPT gives rows only in the first","Load the top 1,000 alerts of both models. Count the alerts in both, only in A, only in B","r.pgset","The whole page (short)."],
+ 13:[2,"CTEs","WITH gives each step a name, so a long query reads from top to bottom","Rewrite your Week 1 feature query as 3 named steps. Check that the result is the same","r.pgwith","Only the first section, SELECT in WITH."],
+ 14:[2,"Safe division","NULLIF(x, 0) turns division by zero into NULL","For each ProductCD get fraud count, fraud rate and log odds with ln(). Use NULLIF where a count can be zero","r.pgcond","CASE, COALESCE and NULLIF."],
+ 15:[3,"Buckets","width_bucket puts a number into equal ranges, like the possible splits of a tree","Cut the amount into 10 ranges and get the fraud rate of each. Where would you split?","r.pgmath","Only find width_bucket in the table."],
+ 16:[5,"What did we know then?","Join labels by the date they became known, not by the date of the payment","Create labels (transaction_id, is_fraud, known_at) with known_at = payment time plus 30 days. Write a training query for one cut-off that uses only labels known by then. How many rows disappear?","",""],
+ 17:[3,"Views","A view is a saved query, so training and reports use the same definition","Create the view training_data and let train.py read from it","r.pgview","The whole page (short)."],
+ 18:[3,"Monitoring tables","A materialized view stores its result; it is old until you refresh it","Create a materialized view with payments, alert rate, mean score and share of missing values per week. Draw your drift chart from it","r.pgmat","The first half."],
+ 19:[4,"Finding duplicates","ROW_NUMBER() over the same card, amount and time marks every copy after the first","Find duplicates in the predictions with ROW_NUMBER(), and payments within 60 seconds of the one before with LAG","r.dllag","Only LAG, as a reminder."],
+ 20:[5,"Transactions","Everything between BEGIN and COMMIT happens, or nothing does","Make 2 accounts. Move money between them in a transaction, stop halfway with ROLLBACK, and check that the total never changed","r.pgtx","The whole page (short)."],
+ 21:[4,"Index order","An index on (card1, TransactionDT) helps when you search by card1; it helps little when you search only by time","Time the same 2 queries with an index on (card1, TransactionDT) and then on (TransactionDT, card1). Explain the difference","r.pgidx","The whole page (short)."],
+ 22:[6,"Top N per day","You cannot use a window function in WHERE; rank in an inner query and filter outside","Get the 50 highest scores of each day from a scores table: the list a team of 5 could check","r.pg10","Only the last part: the subquery with rank."],
+ 23:[4,"Peer groups","Compare an account with accounts like it, not with everyone","In PaySim, get for each payment type the mean and standard deviation of the amount. List the 20 payments furthest above their own group","",""],
+ 24:[4,"FULL JOIN","FULL JOIN keeps rows that exist on only one side; COALESCE fills the gaps","Join the alert lists of two detectors with FULL JOIN. Count fraud found by both, by one, by none","r.pgtab","Only the joined tables part."],
+ 25:[3,"Backup and restore","A backup counts only after you have restored it","Back up your database with pg_dump, restore it into a new empty database, and compare the row counts","r.pgdump","Up to the restore part."],
+ 26:[2,"Mule query","PostgreSQL has no count(DISTINCT ...) OVER, so different senders in a time window need a self-join","In PaySim, take 5,000 receivers and find those with 3 or more different senders within 24 steps. Is any of them fraud?","",""],
+ 27:[1,"Schema from memory","A foreign key makes sure that a child row has a parent","Draw your tables from memory: payments, scores, labels, predictions. Mark primary and foreign keys. Then compare with \\d in psql","",""],
+ 28:[2,"Explaining a slow query","Old statistics can give a bad plan; ANALYZE refreshes them","Say aloud in one minute: what you do when a query is slow. Use EXPLAIN ANALYZE, index, row estimates and ANALYZE","r.pgstat","Only the first section, single-column statistics."],
+ 29:[3,"Roles and rights","Give each program only the rights it needs","Create a role that can only read the predictions table. Try to delete a row with it and read the error","r.pgpriv","Up to the list of privileges."],
+ 30:[3,"Following money","A recursive query walks along edges; a depth limit or CYCLE stops endless loops","Load your small fraud ring as edges (src, dst). Find every account within 3 steps of one sender","r.pgrec","Read the introduction, then solve the first exercise."],
+ 31:[3,"Bulk loading with keys","COPY loads many rows at once; foreign keys find edges that point to nothing","Load Elliptic into nodes and edges with \\copy. Add foreign keys and check 203,769 nodes and 234,355 edges","r.pgcopy","Only the description and the examples."],
+ 32:[5,"Checking a leak in SQL","Join the edges to the nodes twice, once for each end","For a random split and for a time split, count the edges with one end in train and the other in test. Match your Python numbers","",""],
+ 33:[3,"Neighbour features","Start from nodes with LEFT JOIN, or nodes without neighbours disappear","For each node get the number of neighbours and the number of illicit neighbours that are in the training part. Compare nodes found only by the graph model with the others","",""],
+ 34:[2,"Partitions","Splitting a big table by time lets a query skip the parts it does not need","Make a copy of the node table partitioned by time step. Show with EXPLAIN that a query for one step reads one partition","r.pgpart","Only the overview and the example."],
+};
+for (const [n, [d, , know, task, link, what]] of Object.entries(PG)) {
+  const l = LESSONS[`${n}-${d}`];
+  l.know.push("PostgreSQL: " + know); l.build.push("PostgreSQL, 20 min: " + task);
+  if (link) l.links.push([link, what, 5]);
+}

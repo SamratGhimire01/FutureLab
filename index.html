@@ -179,7 +179,7 @@ const currentWeek = () => (WK.find(k => !cleared(k.n)) || WK[LAST-1]).n;
 function items(n) {
   const k = WK[n-1];
   const a = k.days ? k.days.map((d, i) => ["d"+i, `Day ${i+1} (${d[0]}): ${d[1]}${d[2] ? " | " + d[2] : ""}`]) : k.task.map((t, i) => ["t"+i, t]);
-  if (n >= 11) a.push(["domain", "1 h domain reading"]);
+  if (n >= 11) a.push(["domain", "1 h reading (book or domain page)"]);
   if (P_WEEKS.includes(n)) PORTFOLIO.forEach((t, i) => a.push(["p"+i, "Portfolio: " + t]));
   return a;
 }
@@ -257,7 +257,7 @@ function buildFiles() {
 
 // ---------- chrome ----------
 const NAV = [["dashboard","play","Today"],["roadmap","road","Plan"],["progress","chart","Progress"],["notes","notes","Notes"],["help","help","Help"],["settings","gear","Settings"]];
-const TABS = { roadmap:[["roadmap","Weeks"],["calendar","Calendar"],["paper","Paper track"],["career","Career"]], progress:[["progress","Overview"],["log","Weekly log"],["id","ID card"]], notes:[["notes","My notes"],["posts","LinkedIn posts"]], help:[["help","Rules"],["coach","AI prompts"],["resources","Resources"]] };
+const TABS = { roadmap:[["roadmap","Weeks"],["calendar","Calendar"],["books","Books and SQL"],["paper","Paper track"],["career","Career"]], progress:[["progress","Overview"],["log","Weekly log"],["id","ID card"]], notes:[["notes","My notes"],["posts","LinkedIn posts"]], help:[["help","Rules"],["coach","AI prompts"],["resources","Resources"]] };
 const groupOf = p => Object.keys(TABS).find(g => TABS[g].some(t => t[0] === p)) || p;
 const tabs = (list, cur) => `<nav class="tabs" aria-label="Section">${list.map(([h, t]) => `<a href="#${h}" ${h === cur ? 'class="on" aria-current="page"' : ""}>${t}</a>`).join("")}</nav>`;
 function paintNav(cur) { $("#nav1").innerHTML = NAV.map(a => `<a href="#${a[0]}" ${cur === a[0] ? 'class="on" aria-current="page"' : ""}>${ic(a[1])}${a[2]}</a>`).join(""); }
@@ -345,8 +345,8 @@ const hm = m => m < 60 ? `${m} min` : `${Math.floor(m/60)} h${m%60 ? ` ${m%60} m
 // day 7 is the gate day: built from the week's data, the same shape as an authored lesson
 function lesson(n, d) {
   if (d !== 7) return LESSONS[`${n}-${d}`];
-  const dom = DOMAIN[n];
-  return { gate:true, title:"Gate day", links:dom ? [[dom[0], dom[1], 60]] : [], know:[], build:[], out:"Gate taken, log row written, post drafted.", ticks:WK[n-1].days ? ["d6"] : n >= 11 ? ["domain"] : [] };
+  const dom = DOMAIN[n], bk = BOOK[n], both = n >= 25 && n <= 29;
+  return { gate:true, title:"Gate day", links:[...(bk ? [bk] : []), ...(dom ? [[...dom, 20, both ? "" : "x"]] : [])], know:[], build:[], out:"Gate taken, log row written, post drafted.", ticks:WK[n-1].days ? ["d6"] : n >= 11 ? ["domain"] : [] };
 }
 const dayLinks = key => lesson(...key.split("-").map(Number)).links.map(([k, what, m, x]) => {
   const l = LINKS[k], seg = l.yt && m ? m : null;
@@ -363,13 +363,14 @@ function dayRow(n, d) {
 }
 const paperMin = d => d === 3 ? 90 : d === 6 ? 120 : 0;
 function resBtn(key, l, i, on) {
-  const t = l.yt ? (l.seg ? `Watch ${fmtT(l.seg[0])} to ${fmtT(l.seg[1])}` : `Watch all, ${fmtT(l.s)}`) : `Read, about ${l.min} min`;
-  return `<button class="res-btn ${on ? "on" : ""}" data-res="${key}|${i}"><span class="ty ${l.yt ? "video" : "read"}">${l.yt ? "&#9654;" : "&#8801;"}</span><div style="min-width:0"><b class="small" style="display:block;line-height:1.3">${esc(l.t)}</b><span class="small mute">${t}${l.e ? "" : " (new tab)"}</span></div></button>`;
+  const t = l.book ? `Your own copy, about ${l.min} min` : l.yt ? (l.seg ? `Watch ${fmtT(l.seg[0])} to ${fmtT(l.seg[1])}` : `Watch all, ${fmtT(l.s)}`) : `Read, about ${l.min} min`;
+  return `<button class="res-btn ${on ? "on" : ""}" data-res="${key}|${i}"><span class="ty ${l.yt ? "video" : "read"}">${l.yt ? "&#9654;" : "&#8801;"}</span><div style="min-width:0"><b class="small" style="display:block;line-height:1.3">${esc(l.t)}</b><span class="small mute">${t}${l.e || l.book ? "" : " (new tab)"}</span></div></button>`;
 }
 function readerHtml(key, idx) {
   const l = dayLinks(key)[idx];
   if (!l) return `<div style="padding:28px"><h3>Gate day: nothing to watch</h3><p>Close your notes and lookups. Start the recorder on your phone, then take the gate, one part at a time.</p><p class="mute">A fail is information: repeat only that part for 1-2 days, then retake it.</p></div>`;
   const bar = `<div class="bar2"><b style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(l.t)}</b><a class="btn sm soft" href="${esc(linkUrl(l))}" target="_blank" rel="noopener">New tab &#8599;</a></div><div class="small" style="padding:8px 14px"><b>Do this:</b> ${l.by ? `<span class="mute">${esc(l.by)}.</span> ` : ""}${l.seg ? `watch ${fmtT(l.seg[0])} to ${fmtT(l.seg[1])}, then stop. ` : ""}${esc(l.what)}</div>`;
+  if (l.book) return `<div class="bar2"><b style="flex:1">${esc(l.t)}</b></div><div style="padding:22px"><p class="mute">${esc(l.by)}. A printed book, so read it in your own copy.</p><p><b>Do this:</b> ${esc(l.what)}</p><a class="btn sm soft" href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.book)} &#8599;</a> <a class="btn sm soft" href="#books">All books</a></div>`;
   if (l.yt && l.e) return bar + `<iframe src="https://www.youtube-nocookie.com/embed/${esc(l.yt)}?rel=0&enablejsapi=1${l.seg ? `&start=${l.seg[0]}&end=${l.seg[1]}` : ""}" title="${esc(l.t)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
   if (l.e) return bar + `<iframe sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox" src="${esc(l.u)}" referrerpolicy="no-referrer" title="${esc(l.t)}"></iframe>`;
   return bar + `<div style="padding:28px"><p class="mute">${l.yt ? "This video cannot be played inside the app." : "This site cannot be shown inside another page."} Open it in a new tab, do only the part above, then come back.</p><a class="btn pri" href="${esc(linkUrl(l))}" target="_blank" rel="noopener">Open ${l.yt ? "on YouTube" : "the page"} &#8599;</a></div>`;
@@ -437,11 +438,11 @@ function stepBody(n, d) {
   const key = `${n}-${d}`, k = WK[n-1], l = lesson(n, d), y = dayS(key), kn = y.know || [], links = dayLinks(key), last = y.last || 0, st = steps(n, d), id = stepNow(n, d).id, nx = st[st.findIndex(x => x.id === id) + 1];
   const h = (t, sub = "") => `<h2 tabindex="-1">${t}</h2>${sub ? `<p class="small mute" style="margin:0 0 8px">${sub}</p>` : ""}`, box = html => `<div class="card">${html}</div>`;
   const btns = ex => links.map((x, i) => x.extra === ex ? resBtn(key, x, i, i === last) : "").join(""), extra = links.filter(x => x.extra).length;
-  const nlm = links.length ? `<button class="btn sm soft" data-nlm="${key}">Copy links for NotebookLM</button>` : "";
+  const nlm = links.some(x => !x.book) ? `<button class="btn sm soft" data-nlm="${key}">Copy links for NotebookLM</button>` : "";
   const go = d < 7 ? `#day/${n}/${d+1}` : n < LAST ? `#day/${n+1}/1` : "#dashboard";
   const body = {
     warm: () => box(h(l.gate ? "The whole week, from memory" : "What do you still remember?", "Say 2 things about each, aloud. Then open it and check.") + (l.gate ? [1,2,3,4,5,6].map(i => `${n}-${i}`) : warmups(n, d)).map(recall).join("")),
-    learn: () => box(h(l.gate ? "Domain reading" : "Learn", l.gate ? "One hour. Then write 3 lines about it in your note at the end." : "Go from top to bottom.") + `<div class="rl" style="gap:6px">${btns(false)}</div>${extra ? `<details style="margin-top:12px" ${links[last] && links[last].extra ? "open" : ""}><summary class="small">Extra: only if you have time or are stuck (${extra})</summary><div class="rl" style="gap:6px;margin-top:8px">${btns(true)}</div></details>` : ""}`) + aiRow(key, l.gate ? [] : [["teach", "Teach me"]], nlm),
+    learn: () => box(h(l.gate ? "Reading" : "Learn", l.gate ? "Then write 3 lines about it in your note at the end." : "Go from top to bottom.") + `<div class="rl" style="gap:6px">${btns(false)}</div>${extra ? `<details style="margin-top:12px" ${links[last] && links[last].extra ? "open" : ""}><summary class="small">Extra: only if you have time or are stuck (${extra})</summary><div class="rl" style="gap:6px;margin-top:8px">${btns(true)}</div></details>` : ""}`) + (l.gate && !nlm ? "" : aiRow(key, l.gate ? [] : [["teach", "Teach me"]], nlm)),
     know: () => box(`<div class="know">${h(`Can you explain these?`, "Tick only what you can say aloud without looking. The rest comes back in your warm-ups.")}${l.know.map((a, i) => `<label><input type="checkbox" data-know="${key}|${i}" ${kn[i] ? "checked" : ""}><span>${esc(a)}</span></label>`).join("")}</div>`) + aiRow(key, [["quiz", "Quiz me"], ["teach", "Teach me"]]),
     build: () => box(`${h("Build")}<ol style="margin:6px 0 12px 20px;padding:0">${l.build.map(b => `<li style="margin:6px 0">${esc(b)}</li>`).join("")}</ol><div class="res"><b>Finished when:</b> ${esc(l.out)}</div><label style="display:flex;gap:8px;margin-top:12px"><input type="checkbox" data-built="${key}" ${y.built ? "checked" : ""}> I built it and can explain every line.</label>${k.days && k.days[d-1][2] ? `<details class="small" style="margin-top:10px"><summary>From the plan</summary><p>${esc(k.days[d-1][2])}</p></details>` : ""}`) + aiRow(key, [["stuck", "I am stuck (hints only)"]]) + codeCheck(key),
     paper: () => paperCard(n, d === 3 ? " today: 1.5 h" : " today: 2 h, finish the week's task"),
@@ -551,6 +552,13 @@ const PROMPTS = [
 const vCoach = () => `${head("Learn with AI", "AI may write code, but you explain every line. Each day's page has its own ready prompts.")}
   <div class="card"><b>This week's examiner (Week ${currentWeek()})</b><pre id="pex">${esc(examiner(WK[currentWeek()-1]))}</pre><button class="btn sm soft" data-copy="pex">Copy</button></div>
   ${PROMPTS.map((p,i) => card(`<details><summary><b>${esc(p[0])}</b></summary><pre id="p${i}">${esc(p[1])}</pre><button class="btn sm soft" data-copy="p${i}">Copy</button></details>`)).join("")}`;
+function vBooks() {
+  const row = (n, d, a, b) => `<tr><td style="white-space:nowrap"><a href="#day/${n}/${d}">Week ${n}</a></td><td>${a}</td>${b ? `<td>${b}</td>` : ""}</tr>`, cur = currentWeek();
+  return head("Books and SQL", "One book at a time, on the gate day. PostgreSQL: 20 minutes a week, inside a build.")
+    + BOOKS.map((b, i) => { const l = LINKS[b.key], on = cur >= b.from && cur <= b.to;
+      return card(`<b>${i+1}. ${esc(l.t)}</b> <span class="tag ${on ? "w" : "g"}">${on ? "now" : `Weeks ${b.from} to ${b.to}`}</span><p class="small" style="margin:6px 0"><b>${b.stage}.</b> ${esc(b.why)}</p><p class="small mute" style="margin:0 0 6px">${esc(b.get)} <a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.book)}</a></p><details ${on ? "open" : ""}><summary class="small">What to read each week</summary><table class="small">${Object.keys(BOOK).filter(n => n >= b.from && n <= b.to).map(n => row(n, 7, esc(BOOK[n][1]))).join("")}</table></details>`); }).join("")
+    + card(`<b>PostgreSQL: one database for every project</b><p class="small" style="margin:6px 0">It starts in Week 1 (days 3 and 4). After that, each week adds one skill on the data you are using.</p><details><summary class="small">Skill of each week</summary><table class="small">${Object.entries(PG).map(([n, p]) => row(n, p[0], `<b>${esc(p[1])}</b>`, esc(p[2]))).join("")}</table></details>`);
+}
 const vResources = () => `${head("Resources", "One per topic. No new topics.")}<div class="card"><ul>${P.resources.map(([t,u]) => `<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("")}</ul></div>`;
 function vId() {
   const x = xpOf(), l = levelOf(x), un = l >= 100;
@@ -596,7 +604,7 @@ function route(keepScroll) {
   const rl = $("#rl"), opened = keepScroll ? [...document.querySelectorAll("#view details")].map(x => x.open) : [];
   const reopen = () => { const ds = document.querySelectorAll("#view details"); if (ds.length === opened.length) ds.forEach((x, i) => x.open = opened[i]); };  // a tick must not fold a section you opened
   if (keepScroll && p === "day" && rl && rl.dataset.key === `${a}-${b}`) { paintDay(+a, +b); reopen(); return; }
-  switch (p) { case "day": html = vRoom(+a, +b); break; case "week": html = vWeek(+a, b); break; case "tasks": html = vWeek(currentWeek()); break; case "calendar": html = vCalendar(); break; case "roadmap": html = vRoadmap(); break; case "paper": html = vPaper(); break; case "career": html = vCareer(); break; case "progress": html = vProgress(); break; case "log": html = vLog(); break;
+  switch (p) { case "day": html = vRoom(+a, +b); break; case "week": html = vWeek(+a, b); break; case "tasks": html = vWeek(currentWeek()); break; case "calendar": html = vCalendar(); break; case "roadmap": html = vRoadmap(); break; case "paper": html = vPaper(); break; case "career": html = vCareer(); break; case "books": html = vBooks(); break; case "progress": html = vProgress(); break; case "log": html = vLog(); break;
     case "notes": html = vNotes(); break; case "posts": html = vPosts(a); break; case "coach": html = vCoach(); break; case "resources": html = vResources(); break; case "id": html = vId(); break;
     case "settings": html = vSettings(); break; case "help": html = vHelp(); break; case "search": html = vSearch(decodeURIComponent(a || "")); break; default: html = vToday(); }
   const g = groupOf(p);
@@ -630,7 +638,7 @@ document.addEventListener("click", e => { const t = e.target.closest("button") |
   if (d.copypost) cp(S.ml.posts[d.copypost].text);
   if (d.res) { const [key, i] = d.res.split("|"); dayW(key).last = +i; save(); $("#reader").innerHTML = readerHtml(key, +i); document.querySelectorAll(".res-btn").forEach(b => b.classList.toggle("on", b.dataset.res === d.res)); if (innerWidth <= 1000) $("#reader").scrollIntoView({ behavior:"smooth" }); }
   if (d.ask) askAi(...d.ask.split("|"));
-  if (d.nlm) cp(dayLinks(d.nlm).map(linkUrl).join("\n"));
+  if (d.nlm) cp(dayLinks(d.nlm).filter(l => !l.book).map(linkUrl).join("\n"));
   if (d.step) goStep(d.step, d.from);
   if (d.finish) finishDay(d.finish);
   if (d.undo) undoDay(d.undo);

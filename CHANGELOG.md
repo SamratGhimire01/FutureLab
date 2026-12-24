@@ -2,6 +2,12 @@
 Rule: updates ADD or FIX content. They never delete or reset your progress, notes or posts (those live in the separate data folder).
 Never renumber weeks or days; new content gets new ids at the end.
 
+## 2.3.0
+- New: three books with an exact place in the plan (Plan > Books and SQL, and the Read step on the gate day). Audit and Assurance in Weeks 2-10, Fraud Analytics in Weeks 11-24, Financial Management in Weeks 25-29, then the networks chapter of Fraud Analytics in Weeks 30-34. The app shows topics and page numbers only; you use your own copy.
+- New: PostgreSQL every week. Weeks 2-34 each add one skill: a must-know point, a 20-minute task and one page to read, at the end of one day's lists.
+- Changed: no extra hours. In Weeks 2-10, 45 minutes of the gate day are now reading. In Weeks 11-24 and 30-34 the book takes the reading hour and the earlier web page is marked Extra. In Weeks 25-29 it is 40 minutes of book and 20 minutes of web page.
+- Progress is unchanged; nothing was reordered.
+
 ## 2.2.0
 - Simpler: the menu has 6 places (Today, Plan, Progress, Notes, Help, Settings) instead of 14. Calendar, Paper track, Career, Weekly log, ID card, LinkedIn, AI prompts and Resources are tabs inside them. Old links still work.
 - Simpler: Today shows the next day to study and one Start button. The numbers moved to Progress.
